@@ -24,8 +24,8 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar';
       <!-- En-tête de la conversation -->
       <div class="chat-header">
         <div class="chat-header-left">
-          <a routerLink="/conversations" class="back-link" title="Retour à la liste">
-            ← Retour
+          <a routerLink="/conversations" class="back-link" title="Retour à la liste des conversations">
+            Retour
           </a>
           <h2 class="conversation-title">{{ currentConversation()?.title }}</h2>
         </div>
@@ -34,23 +34,23 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar';
           <!-- Recherche locale dans les messages de la conversation ouverte -->
           <div class="local-search">
             <app-search-bar
-              placeholder="Rechercher dans ce chat..."
+              placeholder="Rechercher dans cette discussion..."
               [query]="localSearchQuery()"
               (searchChange)="onSearchChange($event)"
             />
           </div>
 
           <div class="export-dropdown">
-            <button type="button" class="btn btn-secondary" (click)="shareConversation()" title="Partager un lien en lecture seule">
-              🔗 {{ shareCopied() ? 'Lien copié !' : 'Partager' }}
+            <button type="button" class="btn btn-secondary" (click)="shareConversation()">
+              {{ shareCopied() ? 'Lien copié' : 'Partager' }}
             </button>
             <button type="button" class="btn btn-secondary" (click)="toggleExportMenu()">
-              Exporter ▼
+              Exporter
             </button>
             @if (showExportMenu()) {
               <div class="dropdown-menu">
-                <button type="button" (click)="exportMarkdown()">En Markdown (.md)</button>
-                <button type="button" (click)="exportJson()">En JSON (.json)</button>
+                <button type="button" (click)="exportMarkdown()">Format Markdown (.md)</button>
+                <button type="button" (click)="exportJson()">Format JSON (.json)</button>
               </div>
             }
           </div>
@@ -61,8 +61,8 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar';
       <div #messagesContainer class="messages-container">
         @if (currentConversation()?.messages?.length === 0) {
           <div class="welcome-box">
-            <h3>✦ Nouvelle discussion avec Gemini</h3>
-            <p>Posez n'importe quelle question pour démarrer la conversation.</p>
+            <h3>Discussion ouverte</h3>
+            <p>Envoyez un premier message pour débuter l'échange avec Gemini.</p>
           </div>
         }
 
@@ -77,18 +77,14 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar';
         <!-- Indicateur de chargement en attente de réponse -->
         @if (geminiService.isLoading()) {
           <div class="typing-indicator">
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-            <span class="typing-text">Gemini réfléchit...</span>
+            <span class="typing-text">Gemini est en train de répondre...</span>
           </div>
         }
 
         <!-- Affichage d'erreur en cas d'échec -->
         @if (geminiService.errorMessage()) {
           <div class="error-banner">
-            <span class="error-icon">⚠️</span>
-            <span class="error-text">{{ geminiService.errorMessage() }}</span>
+            <span class="error-text">Erreur : {{ geminiService.errorMessage() }}</span>
             <button type="button" class="retry-btn" (click)="retryLastMessage()">Réessayer</button>
           </div>
         }
@@ -122,7 +118,6 @@ export class ConversationPage implements OnInit {
     return this.conversationService.getConversationById(this.conversationId());
   });
 
-  // Messages filtrés selon la recherche locale
   readonly filteredMessages = computed(() => {
     const conv = this.currentConversation();
     if (!conv) return [];
@@ -157,11 +152,9 @@ export class ConversationPage implements OnInit {
     const convId = this.conversationId();
     if (!convId) return;
 
-    // 1. Ajouter le message utilisateur dans l'état et localStorage
     this.conversationService.addMessage(convId, 'user', text);
     this.scrollToBottom();
 
-    // 2. Envoyer l'historique complet à Gemini via HttpClient
     const conv = this.conversationService.getConversationById(convId);
     if (!conv) return;
 
@@ -176,10 +169,6 @@ export class ConversationPage implements OnInit {
     });
   }
 
-  /**
-   * Modifier un ancien message utilisateur et le renvoyer à l'IA :
-   * les messages suivants sont tronqués et remplacés par la nouvelle réponse.
-   */
   onEditAndResend(event: { messageId: string; newContent: string }): void {
     const convId = this.conversationId();
     if (!convId) return;
@@ -192,7 +181,6 @@ export class ConversationPage implements OnInit {
 
     this.scrollToBottom();
 
-    // Envoyer le nouvel historique à Gemini
     this.geminiService.sendMessage(truncatedHistory).subscribe({
       next: (response) => {
         this.conversationService.addMessage(convId, 'model', response);

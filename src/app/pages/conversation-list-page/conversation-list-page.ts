@@ -21,7 +21,7 @@ import { ConversationCardComponent } from '../../components/conversation-card/co
 
         <div class="header-actions">
           <button type="button" class="btn btn-secondary" (click)="fileInput.click()">
-            📥 Importer JSON
+            Importer (JSON)
           </button>
           <input
             #fileInput
@@ -32,7 +32,7 @@ import { ConversationCardComponent } from '../../components/conversation-card/co
           />
 
           <button type="button" class="btn btn-primary" (click)="createNewConversation()">
-            + Nouvelle conversation
+            Nouvelle conversation
           </button>
         </div>
       </div>

@@ -1,18 +1,19 @@
 .message-row {
   display: flex;
-  gap: 0.9rem;
-  padding: 1rem 0;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
@@ -22,8 +23,8 @@
 }
 
 .model-row .avatar {
-  background-color: var(--primary-color);
-  color: #fff;
+  background-color: var(--model-avatar-bg);
+  color: var(--model-avatar-color);
 }
 
 .message-bubble {
@@ -32,10 +33,9 @@
 }
 
 .message-bubble.highlighted {
-  border-left: 3px solid #f6ad55;
-  padding-left: 0.6rem;
+  border-left: 3px solid #d97706;
+  padding-left: 0.5rem;
   background-color: var(--highlight-bg);
-  border-radius: 4px;
 }
 
 .message-header {
@@ -47,7 +47,7 @@
 
 .author-name {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-color);
 }
 
@@ -57,34 +57,30 @@
 }
 
 .edit-msg-btn {
-  background: none;
-  border: none;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
   color: var(--text-muted);
   font-size: 0.75rem;
   cursor: pointer;
-  padding: 0.1rem 0.4rem;
+  padding: 0.15rem 0.45rem;
   border-radius: 4px;
   margin-left: auto;
-  opacity: 0.7;
-  transition: opacity 0.2s, background-color 0.2s;
 }
 
 .edit-msg-btn:hover {
-  opacity: 1;
   background-color: var(--card-hover-bg);
   color: var(--text-color);
 }
 
 .message-content {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.6;
   color: var(--text-color);
   word-break: break-word;
 }
 
-/* Styles Markdown */
 .message-content ::ng-deep p {
-  margin: 0.4rem 0;
+  margin: 0.35rem 0;
 }
 
 .message-content ::ng-deep p:first-child {
@@ -96,23 +92,22 @@
 }
 
 .message-content ::ng-deep pre {
-  background-color: #1a202c;
-  color: #f7fafc;
-  padding: 1rem;
-  border-radius: 8px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
   overflow-x: auto;
-  margin: 0.75rem 0;
+  margin: 0.6rem 0;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.85rem;
   position: relative;
 }
 
 .message-content ::ng-deep code {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.88em;
+  font-size: 0.85em;
   background-color: var(--code-inline-bg);
-  padding: 0.15rem 0.35rem;
+  padding: 0.15rem 0.3rem;
   border-radius: 4px;
 }
 
@@ -124,57 +119,41 @@
 
 .message-content ::ng-deep .code-copy-btn {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.4rem;
+  right: 0.4rem;
   background-color: rgba(255, 255, 255, 0.15);
-  color: #edf2f7;
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
   cursor: pointer;
-  transition: all 0.2s;
-  z-index: 2;
 }
 
 .message-content ::ng-deep .code-copy-btn:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.25);
 }
 
 .message-content ::ng-deep .code-copy-btn.copied {
-  background-color: #38a169;
-  border-color: #38a169;
-  color: #fff;
+  background-color: #16a34a;
+  border-color: #16a34a;
 }
 
 .message-content ::ng-deep table {
   border-collapse: collapse;
   width: 100%;
-  margin: 0.75rem 0;
+  margin: 0.6rem 0;
 }
 
 .message-content ::ng-deep th,
 .message-content ::ng-deep td {
   border: 1px solid var(--border-color);
-  padding: 0.45rem 0.75rem;
+  padding: 0.4rem 0.6rem;
   text-align: left;
 }
 
 .message-content ::ng-deep th {
   background-color: var(--card-hover-bg);
-}
-
-.message-content ::ng-deep ul,
-.message-content ::ng-deep ol {
-  padding-left: 1.4rem;
-  margin: 0.4rem 0;
-}
-
-.message-content ::ng-deep blockquote {
-  border-left: 3px solid var(--primary-color);
-  padding-left: 0.75rem;
-  color: var(--text-muted);
-  margin: 0.5rem 0;
 }
 
 .edit-box {
@@ -186,23 +165,23 @@
   background-color: var(--input-bg);
   border: 1px solid var(--primary-color);
   color: var(--text-color);
-  padding: 0.6rem;
-  border-radius: 8px;
+  padding: 0.5rem;
+  border-radius: 6px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   outline: none;
 }
 
 .edit-actions {
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
 }
 
 .btn {
-  padding: 0.4rem 0.8rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
   cursor: pointer;
   border: none;
   font-weight: 500;
@@ -214,7 +193,7 @@
 }
 
 .btn-secondary {
-  background-color: var(--input-bg);
+  background-color: transparent;
   color: var(--text-color);
   border: 1px solid var(--border-color);
 }

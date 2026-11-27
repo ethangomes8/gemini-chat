@@ -11,7 +11,7 @@ import { MessageItemComponent } from '../../components/message-item/message-item
   template: `
     <div class="share-container">
       <div class="share-header">
-        <a routerLink="/" class="home-link">✦ Gemini Chat</a>
+        <a routerLink="/" class="home-link">Gemini Chat</a>
         <div class="share-badge">Lecture seule</div>
       </div>
 
@@ -31,7 +31,7 @@ import { MessageItemComponent } from '../../components/message-item/message-item
         </div>
       } @else {
         <div class="error-box">
-          <p>⚠️ Lien de partage invalide ou expiré.</p>
+          <p>Lien de partage invalide ou expiré.</p>
           <a routerLink="/" class="btn btn-primary">Retour à l'accueil</a>
         </div>
       }

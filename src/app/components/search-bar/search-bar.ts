@@ -7,7 +7,6 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   template: `
     <div class="search-bar-container">
-      <span class="search-icon">🔍</span>
       <input
         type="text"
         [placeholder]="placeholder()"
@@ -16,7 +15,9 @@ import { FormsModule } from '@angular/forms';
         class="search-input"
       />
       @if (query()) {
-        <button type="button" class="clear-btn" (click)="clear()" title="Effacer">✕</button>
+        <button type="button" class="clear-btn" (click)="clear()" title="Effacer la recherche">
+          Effacer
+        </button>
       }
     </div>
   `,

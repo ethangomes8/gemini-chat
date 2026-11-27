@@ -174,7 +174,7 @@ export class ConversationService {
     md += `*Créée le : ${new Date(conv.createdAt).toLocaleString()}*\n\n---\n\n`;
 
     for (const msg of conv.messages) {
-      const author = msg.role === 'user' ? '👤 Utilisateur' : '🤖 Gemini';
+      const author = msg.role === 'user' ? 'Utilisateur' : 'Gemini';
       md += `### ${author}\n\n${msg.content}\n\n---\n\n`;
     }
 

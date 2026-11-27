@@ -10,10 +10,10 @@ import { UserService } from '../../services/user.service';
   template: `
     <div class="home-container">
       <div class="card home-card">
-        <div class="brand-badge">✦ Gemini Chat</div>
-        <h1 class="home-title">Bienvenue sur votre ChatGPT en Angular</h1>
+        <div class="brand-badge">Gemini Chat</div>
+        <h1 class="home-title">Client Angular pour Gemini</h1>
         <p class="home-subtitle">
-          Discutez avec l'IA Gemini de Google, gérez vos conversations et retrouvez vos échanges à tout moment.
+          Application front-end autonome permettant de gérer des conversations et d'interagir avec le modèle Gemini.
         </p>
 
         @if (userService.isLoggedIn()) {
@@ -23,7 +23,7 @@ import { UserService } from '../../services/user.service';
             </p>
             <div class="btn-group">
               <button type="button" class="btn btn-primary" (click)="goToConversations()">
-                Accéder aux conversations ➔
+                Accéder aux conversations
               </button>
               <button type="button" class="btn btn-secondary" (click)="switchUser()">
                 Changer d'utilisateur
@@ -33,7 +33,7 @@ import { UserService } from '../../services/user.service';
         } @else {
           <form (ngSubmit)="onSubmit()" class="login-form">
             <div class="form-group">
-              <label for="usernameInput">Choisissez votre nom d'utilisateur :</label>
+              <label for="usernameInput">Nom d'utilisateur :</label>
               <input
                 id="usernameInput"
                 type="text"
@@ -52,7 +52,7 @@ import { UserService } from '../../services/user.service';
             </div>
 
             <button type="submit" class="btn btn-primary submit-btn">
-              Commencer ➔
+              Continuer
             </button>
           </form>
         }

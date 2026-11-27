@@ -1,9 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, map, throwError } from 'rxjs';
+import { Observable, catchError, map, throwError, timeout } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Message } from '../models/message.model';
 import {
+  GeminiContent,
   GeminiGenerateContentRequest,
   GeminiGenerateContentResponse
 } from '../models/gemini.model';
@@ -20,7 +21,7 @@ export class GeminiService {
   readonly errorMessage = signal<string | null>(null);
 
   /**
-   * Envoie l'historique complet des messages à Gemini.
+   * Envoie l'historique de la conversation à Gemini.
    */
   sendMessage(history: Message[]): Observable<string> {
     const apiKey = environment.geminiApiKey;
@@ -34,7 +35,7 @@ export class GeminiService {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    const model = environment.geminiModel || 'gemini-2.5-flash';
+    const model = environment.geminiModel || 'gemini-3.5-flash';
     const url = `${BASE_URL}/${model}:generateContent`;
 
     const headers = new HttpHeaders({
@@ -42,15 +43,25 @@ export class GeminiService {
       'x-goog-api-key': apiKey
     });
 
-    // Formatage strict selon la spécification Gemini REST
-    const payload: GeminiGenerateContentRequest = {
-      contents: history.map((msg) => ({
-        role: msg.role,
-        parts: [{ text: msg.content }]
-      }))
-    };
+    // L'API Gemini exige que les messages alternent strictement entre user et model.
+    // On fusionne les messages consécutifs du même rôle en un seul objet avec plusieurs parts.
+    const contents: GeminiContent[] = [];
+    for (const msg of history) {
+      const last = contents[contents.length - 1];
+      if (last && last.role === msg.role) {
+        last.parts.push({ text: msg.content });
+      } else {
+        contents.push({
+          role: msg.role,
+          parts: [{ text: msg.content }]
+        });
+      }
+    }
+
+    const payload: GeminiGenerateContentRequest = { contents };
 
     return this.http.post<GeminiGenerateContentResponse>(url, payload, { headers }).pipe(
+      timeout(15000),
       map((response) => {
         this.isLoading.set(false);
 
@@ -69,10 +80,16 @@ export class GeminiService {
       }),
       catchError((error) => {
         this.isLoading.set(false);
-        const message =
-          error?.error?.error?.message ||
-          error?.message ||
-          'Une erreur est survenue lors de la communication avec Gemini.';
+        let message = 'Une erreur est survenue lors de la communication avec Gemini.';
+
+        if (error.name === 'TimeoutError') {
+          message = "Le serveur Gemini a mis trop de temps à répondre (délai d'attente dépassé).";
+        } else if (error?.error?.error?.message) {
+          message = error.error.error.message;
+        } else if (error?.message) {
+          message = error.message;
+        }
+
         this.errorMessage.set(message);
         return throwError(() => new Error(message));
       })

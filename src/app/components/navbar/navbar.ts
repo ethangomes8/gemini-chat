@@ -8,27 +8,15 @@ import { RouterLink } from '@angular/router';
   template: `
     <header class="navbar">
       <div class="navbar-brand">
-        <a routerLink="/conversations" class="brand-link">
-          <span class="logo-icon">✦</span>
-          <span class="brand-title">Gemini Chat</span>
-        </a>
+        <a routerLink="/conversations" class="brand-link">Gemini Chat</a>
       </div>
 
       <div class="navbar-actions">
         @if (username()) {
           <div class="user-pill">
-            <span class="user-avatar">👤</span>
+            <span class="user-label">Utilisateur :</span>
             <span class="user-name">{{ username() }}</span>
           </div>
-
-          <button
-            type="button"
-            class="nav-btn"
-            (click)="onToggleTheme()"
-            title="Changer de thème"
-          >
-            {{ theme() === 'dark' ? '☀️' : '🌙' }}
-          </button>
 
           <button
             type="button"
@@ -46,16 +34,9 @@ import { RouterLink } from '@angular/router';
 })
 export class NavbarComponent {
   readonly username = input<string | null>(null);
-  readonly theme = input<'dark' | 'light'>('light');
-
   readonly logout = output<void>();
-  readonly toggleTheme = output<void>();
 
   onLogout(): void {
     this.logout.emit();
-  }
-
-  onToggleTheme(): void {
-    this.toggleTheme.emit();
   }
 }

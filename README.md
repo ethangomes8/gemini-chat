@@ -93,7 +93,7 @@ To communicate with Gemini, you need an API key from [Google AI Studio](https://
 
 - **Share via URL (`/share`)**: Share a conversation via a read-only link with base64-encoded URL parameters.
 - **Export & Import**: Export conversations to Markdown (`.md`) or JSON (`.json`), and import JSON backup files.
-- **Dark Mode**: Switch between Light and Dark themes with theme persistence.
+- **Rename & Delete**: Directly manage and clean up conversation history from the dashboard.
 - **Unit Tests**: Unit tests implemented with Vitest (`npm test`).
 
 ---

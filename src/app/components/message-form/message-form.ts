@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
           [(ngModel)]="content"
           name="message"
           rows="2"
-          placeholder="Posez votre question à Gemini... (Entrée pour envoyer, Maj+Entrée pour saut de ligne)"
+          placeholder="Écrivez votre message... (Entrée pour envoyer, Maj+Entrée pour saut de ligne)"
           (keydown)="onKeyDown($event)"
           [disabled]="isLoading()"
           class="message-textarea"
@@ -22,12 +22,11 @@ import { FormsModule } from '@angular/forms';
           type="submit"
           class="send-button"
           [disabled]="isLoading() || !canSend()"
-          title="Envoyer le message"
         >
           @if (isLoading()) {
-            <span class="spinner">⏳</span>
+            <span>Envoi...</span>
           } @else {
-            <span>Envoyer ➔</span>
+            <span>Envoyer</span>
           }
         </button>
       </div>

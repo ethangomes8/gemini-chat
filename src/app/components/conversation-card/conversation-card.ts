@@ -23,8 +23,8 @@ import { Conversation } from '../../models/conversation.model';
               (keydown.escape)="cancelRename()"
               class="edit-title-input"
             />
-            <button type="button" class="action-btn check-btn" (click)="saveRename()">✓</button>
-            <button type="button" class="action-btn" (click)="cancelRename()">✕</button>
+            <button type="button" class="action-text-btn save-btn" (click)="saveRename()">Valider</button>
+            <button type="button" class="action-text-btn" (click)="cancelRename()">Annuler</button>
           </div>
         } @else {
           <h3 class="conv-title">{{ conversation().title }}</h3>
@@ -40,19 +40,19 @@ import { Conversation } from '../../models/conversation.model';
         @if (!isEditing()) {
           <button
             type="button"
-            class="action-btn"
+            class="action-text-btn"
             (click)="startRename()"
             title="Renommer la conversation"
           >
-            ✏️
+            Renommer
           </button>
           <button
             type="button"
-            class="action-btn delete-btn"
+            class="action-text-btn delete-btn"
             (click)="onDelete()"
             title="Supprimer la conversation"
           >
-            🗑️
+            Supprimer
           </button>
         }
       </div>

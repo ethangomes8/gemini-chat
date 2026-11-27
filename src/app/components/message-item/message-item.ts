@@ -25,7 +25,7 @@ import { MarkdownService } from '../../services/markdown.service';
       [class.model-row]="message().role === 'model'"
     >
       <div class="avatar">
-        {{ message().role === 'user' ? '👤' : '✦' }}
+        {{ message().role === 'user' ? 'U' : 'G' }}
       </div>
 
       <div class="message-bubble" [class.highlighted]="isMatchSearch()">
@@ -40,9 +40,9 @@ import { MarkdownService } from '../../services/markdown.service';
               type="button"
               class="edit-msg-btn"
               (click)="startEditing()"
-              title="Modifier ce message et régénérer la suite"
+              title="Modifier ce message"
             >
-              ✏️ Modifier
+              Modifier
             </button>
           }
         </div>
@@ -56,7 +56,7 @@ import { MarkdownService } from '../../services/markdown.service';
             ></textarea>
             <div class="edit-actions">
               <button type="button" class="btn btn-primary" (click)="saveEdit()">
-                Envoyer et régénérer
+                Renvoyer
               </button>
               <button type="button" class="btn btn-secondary" (click)="cancelEditing()">
                 Annuler
@@ -64,7 +64,7 @@ import { MarkdownService } from '../../services/markdown.service';
             </div>
           </div>
         } @else {
-          <!-- Rendu du Markdown avec safe innerHTML (sanitized sans bypassSecurityTrustHtml) -->
+          <!-- Rendu Markdown sécurisé sans bypassSecurityTrustHtml -->
           <div
             #contentContainer
             class="message-content markdown-body"
@@ -88,7 +88,6 @@ export class MessageItemComponent {
   readonly isEditing = signal<boolean>(false);
   editContent = '';
 
-  // Rendu Markdown sécurisé
   readonly renderedContent = computed(() => {
     const raw = this.message().content;
     return this.markdownService.render(raw);
@@ -101,10 +100,8 @@ export class MessageItemComponent {
   });
 
   constructor() {
-    // Après chaque changement de contenu rendu, attacher le bouton "Copier" aux blocs <pre>
     effect(() => {
       const el = this.contentContainer()?.nativeElement;
-      // On s'abonne à renderedContent()
       this.renderedContent();
 
       if (el) {
@@ -128,7 +125,7 @@ export class MessageItemComponent {
         e.stopPropagation();
         const textToCopy = codeElement ? codeElement.innerText : pre.innerText;
         navigator.clipboard.writeText(textToCopy).then(() => {
-          copyBtn.textContent = 'Copié !';
+          copyBtn.textContent = 'Copié';
           copyBtn.classList.add('copied');
           setTimeout(() => {
             copyBtn.textContent = 'Copier';
