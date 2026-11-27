@@ -4,17 +4,9 @@
     [theme]="theme()"
     (logout)="onLogout()"
     (toggleTheme)="toggleTheme()"
-    (configureApiKey)="openApiKeyModal()"
   />
 
   <main class="main-content">
     <router-outlet />
   </main>
-
-  <app-api-key-modal
-    [isOpen]="isApiKeyModalOpen()"
-    [currentKey]="geminiService.getApiKey()"
-    (save)="saveApiKey($event)"
-    (close)="closeApiKeyModal()"
-  />
 </div>

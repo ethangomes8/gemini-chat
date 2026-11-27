@@ -23,15 +23,6 @@ import { RouterLink } from '@angular/router';
 
           <button
             type="button"
-            class="nav-btn outline-btn"
-            (click)="onConfigureApiKey()"
-            title="Configurer la clé API"
-          >
-            🔑 Clé API
-          </button>
-
-          <button
-            type="button"
             class="nav-btn"
             (click)="onToggleTheme()"
             title="Changer de thème"
@@ -59,7 +50,6 @@ export class NavbarComponent {
 
   readonly logout = output<void>();
   readonly toggleTheme = output<void>();
-  readonly configureApiKey = output<void>();
 
   onLogout(): void {
     this.logout.emit();
@@ -67,9 +57,5 @@ export class NavbarComponent {
 
   onToggleTheme(): void {
     this.toggleTheme.emit();
-  }
-
-  onConfigureApiKey(): void {
-    this.configureApiKey.emit();
   }
 }

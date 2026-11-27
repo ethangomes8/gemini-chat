@@ -37,26 +37,19 @@ An Angular single-page application (SPA) allowing users to create conversations 
 
 To communicate with Gemini, you need an API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-There are two ways to provide your key:
-
-1. **Environment file (Recommended for development)**:
-   - Copy `src/environments/environment.example.ts` to `src/environments/environment.ts`:
-     ```bash
-     cp src/environments/environment.example.ts src/environments/environment.ts
-     ```
-   - Open `src/environments/environment.ts` and set your key:
-     ```typescript
-     export const environment = {
-       production: false,
-       geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE',
-       geminiModel: 'gemini-2.5-flash'
-     };
-     ```
-   - *Note: `src/environments/environment.ts` is explicitly listed in `.gitignore` and is never committed to Git.*
-
-2. **UI Modal**:
-   - In the application header, click on the **🔑 Clé API** button.
-   - Enter your key; it will be stored locally in your browser's `localStorage`.
+1. Copy `src/environments/environment.example.ts` to `src/environments/environment.ts` (if not already present):
+   ```bash
+   cp src/environments/environment.example.ts src/environments/environment.ts
+   ```
+2. Open `src/environments/environment.ts` and set your key:
+   ```typescript
+   export const environment = {
+     production: false,
+     geminiApiKey: 'YOUR_GEMINI_API_KEY_HERE',
+     geminiModel: 'gemini-2.5-flash'
+   };
+   ```
+3. **Security**: `src/environments/environment.ts` is explicitly listed in `.gitignore` and is **never committed** to Git. Only the empty template `environment.example.ts` is tracked.
 
 ---
 

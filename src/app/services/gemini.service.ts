@@ -20,32 +20,13 @@ export class GeminiService {
   readonly errorMessage = signal<string | null>(null);
 
   /**
-   * Récupère la clé d'API (définie dans environment.ts ou optionnellement dans localStorage).
-   */
-  getApiKey(): string {
-    const customKey = localStorage.getItem('gemini_custom_api_key');
-    if (customKey && customKey.trim()) {
-      return customKey.trim();
-    }
-    return environment.geminiApiKey || '';
-  }
-
-  setCustomApiKey(key: string): void {
-    if (key.trim()) {
-      localStorage.setItem('gemini_custom_api_key', key.trim());
-    } else {
-      localStorage.removeItem('gemini_custom_api_key');
-    }
-  }
-
-  /**
    * Envoie l'historique complet des messages à Gemini.
    */
   sendMessage(history: Message[]): Observable<string> {
-    const apiKey = this.getApiKey();
+    const apiKey = environment.geminiApiKey;
 
     if (!apiKey || apiKey === 'VOTRE_CLE_API_ICI') {
-      const err = "Clé d'API Gemini manquante. Veuillez renseigner votre clé dans src/environments/environment.ts ou via l'en-tête.";
+      const err = "Clé d'API Gemini non configurée. Veuillez renseigner votre clé dans src/environments/environment.ts.";
       this.errorMessage.set(err);
       return throwError(() => new Error(err));
     }

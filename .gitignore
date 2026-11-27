@@ -45,4 +45,8 @@ Thumbs.db
 
 # API Key & environment configuration
 src/environments/environment.ts
+src/environments/environment.*.ts
+!src/environments/environment.example.ts
+*.env
+*.env.*
 
