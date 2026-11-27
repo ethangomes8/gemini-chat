@@ -41,6 +41,9 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar';
           </div>
 
           <div class="export-dropdown">
+            <button type="button" class="btn btn-secondary" (click)="shareConversation()" title="Partager un lien en lecture seule">
+              🔗 {{ shareCopied() ? 'Lien copié !' : 'Partager' }}
+            </button>
             <button type="button" class="btn btn-secondary" (click)="toggleExportMenu()">
               Exporter ▼
             </button>
@@ -113,6 +116,7 @@ export class ConversationPage implements OnInit {
   readonly conversationId = signal<string>('');
   readonly localSearchQuery = signal<string>('');
   readonly showExportMenu = signal<boolean>(false);
+  readonly shareCopied = signal<boolean>(false);
 
   readonly currentConversation = computed<Conversation | undefined>(() => {
     return this.conversationService.getConversationById(this.conversationId());
@@ -219,6 +223,23 @@ export class ConversationPage implements OnInit {
         el.scrollTop = el.scrollHeight;
       }
     }, 50);
+  }
+
+  shareConversation(): void {
+    const conv = this.currentConversation();
+    if (!conv) return;
+
+    try {
+      const jsonStr = JSON.stringify(conv);
+      const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+      const shareUrl = `${window.location.origin}/share?data=${encodeURIComponent(encoded)}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        this.shareCopied.set(true);
+        setTimeout(() => this.shareCopied.set(false), 2500);
+      });
+    } catch {
+      alert('Impossible de générer le lien de partage.');
+    }
   }
 
   toggleExportMenu(): void {
