@@ -1,44 +1,43 @@
 import { Injectable, signal, computed } from '@angular/core';
 
-const USER_STORAGE_KEY = 'gemini_chat_user';
+const USER_STORAGE_KEY = 'gemini_chat_username';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-  private readonly userSignal = signal<string | null>(this.getStoredUser());
+  private readonly usernameSignal = signal<string | null>(this.getStoredUsername());
 
-  readonly currentUser = this.userSignal.asReadonly();
-  readonly isLoggedIn = computed(() => !!this.userSignal());
+  readonly currentUsername = this.usernameSignal.asReadonly();
+  readonly hasUsername = computed(() => !!this.usernameSignal());
 
-  private getStoredUser(): string | null {
+  private getStoredUsername(): string | null {
     return localStorage.getItem(USER_STORAGE_KEY);
   }
 
-  validateUsername(name: string): { valid: boolean; error?: string } {
+  validate(name: string): { valid: boolean; error?: string } {
     const trimmed = name.trim();
     if (!trimmed) {
-      return { valid: false, error: 'Le nom d’utilisateur est requis.' };
+      return { valid: false, error: 'Le nom est obligatoire.' };
     }
     if (trimmed.length < 2 || trimmed.length > 30) {
-      return { valid: false, error: 'Le nom doit contenir entre 2 et 30 caractères.' };
+      return { valid: false, error: 'Le nom doit contenir de 2 à 30 caractères.' };
     }
     return { valid: true };
   }
 
-  login(name: string): boolean {
-    const validation = this.validateUsername(name);
-    if (!validation.valid) {
-      return false;
-    }
-    const cleanName = name.trim();
-    localStorage.setItem(USER_STORAGE_KEY, cleanName);
-    this.userSignal.set(cleanName);
+  setUsername(name: string): boolean {
+    const check = this.validate(name);
+    if (!check.valid) return false;
+
+    const clean = name.trim();
+    localStorage.setItem(USER_STORAGE_KEY, clean);
+    this.usernameSignal.set(clean);
     return true;
   }
 
-  logout(): void {
+  clearUsername(): void {
     localStorage.removeItem(USER_STORAGE_KEY);
-    this.userSignal.set(null);
+    this.usernameSignal.set(null);
   }
 }

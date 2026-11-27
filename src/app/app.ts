@@ -14,8 +14,7 @@ export class App {
   readonly userService = inject(UserService);
   private readonly router = inject(Router);
 
-  onLogout(): void {
-    this.userService.logout();
+  onChangeUser(): void {
     this.router.navigate(['/']);
   }
 }

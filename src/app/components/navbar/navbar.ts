@@ -20,11 +20,11 @@ import { RouterLink } from '@angular/router';
 
           <button
             type="button"
-            class="nav-btn logout-btn"
-            (click)="onLogout()"
+            class="nav-btn change-user-btn"
+            (click)="onChangeUser()"
             title="Changer d'utilisateur"
           >
-            Déconnexion
+            Changer d'utilisateur
           </button>
         }
       </div>
@@ -34,9 +34,9 @@ import { RouterLink } from '@angular/router';
 })
 export class NavbarComponent {
   readonly username = input<string | null>(null);
-  readonly logout = output<void>();
+  readonly changeUser = output<void>();
 
-  onLogout(): void {
-    this.logout.emit();
+  onChangeUser(): void {
+    this.changeUser.emit();
   }
 }

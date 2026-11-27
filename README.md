@@ -55,11 +55,11 @@ To communicate with Gemini, you need an API key from [Google AI Studio](https://
 
 ## Implemented Features
 
-1. **User Authentication & Profiles**:
-   - Required username validated between 2 and 30 characters.
-   - User profile persisted in `localStorage`.
-   - Conversations are scoped and segregated per user.
-   - Ability to switch user or log out from the header.
+1. **Username Management**:
+   - No server, database, or authentication system.
+   - Initial visit prompts for a mandatory username (validated between 2 and 30 characters).
+   - Saved locally in the browser (`localStorage`) and displayed in the header.
+   - Ability to change username; each name has its own independent conversation history.
 
 2. **Conversations Management**:
    - Create, list, open, rename, and delete conversations.

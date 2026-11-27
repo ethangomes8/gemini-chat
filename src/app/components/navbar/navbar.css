@@ -56,11 +56,11 @@
   background-color: var(--card-hover-bg);
 }
 
-.logout-btn {
-  color: #dc2626;
-  border-color: #fca5a5;
+.change-user-btn {
+  color: var(--text-color);
+  border-color: var(--border-color);
 }
 
-.logout-btn:hover {
-  background-color: #fef2f2;
+.change-user-btn:hover {
+  background-color: var(--card-hover-bg);
 }

@@ -15,7 +15,7 @@ import { ConversationCardComponent } from '../../components/conversation-card/co
         <div class="header-titles">
           <h2>Mes Conversations</h2>
           <p class="subtitle">
-            Gérez vos échanges avec Gemini pour l'utilisateur <strong>{{ userService.currentUser() }}</strong>
+            Conversations associées à <strong>{{ userService.currentUsername() }}</strong>
           </p>
         </div>
 

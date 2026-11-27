@@ -14,24 +14,24 @@ describe('UserService', () => {
     localStorage.clear();
   });
 
-  it('should validate username length and presence', () => {
-    expect(service.validateUsername('').valid).toBe(false);
-    expect(service.validateUsername('a').valid).toBe(false);
-    expect(service.validateUsername('a'.repeat(31)).valid).toBe(false);
-    expect(service.validateUsername('Valentin').valid).toBe(true);
+  it('should validate username length between 2 and 30 chars', () => {
+    expect(service.validate('').valid).toBe(false);
+    expect(service.validate('a').valid).toBe(false);
+    expect(service.validate('a'.repeat(31)).valid).toBe(false);
+    expect(service.validate('Alice').valid).toBe(true);
   });
 
-  it('should login and persist user', () => {
-    const success = service.login('Ethan');
+  it('should set and persist username', () => {
+    const success = service.setUsername('Alice');
     expect(success).toBe(true);
-    expect(service.currentUser()).toBe('Ethan');
-    expect(service.isLoggedIn()).toBe(true);
+    expect(service.currentUsername()).toBe('Alice');
+    expect(service.hasUsername()).toBe(true);
   });
 
-  it('should logout properly', () => {
-    service.login('Ethan');
-    service.logout();
-    expect(service.currentUser()).toBeNull();
-    expect(service.isLoggedIn()).toBe(false);
+  it('should clear username properly', () => {
+    service.setUsername('Alice');
+    service.clearUsername();
+    expect(service.currentUsername()).toBeNull();
+    expect(service.hasUsername()).toBe(false);
   });
 });

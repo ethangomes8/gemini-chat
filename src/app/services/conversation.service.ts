@@ -36,7 +36,7 @@ export class ConversationService {
 
   // Conversations de l'utilisateur actif uniquement
   readonly userConversations = computed(() => {
-    const user = this.userService.currentUser();
+    const user = this.userService.currentUsername();
     if (!user) return [];
 
     return this.conversationsSignal()
@@ -63,7 +63,7 @@ export class ConversationService {
   });
 
   createConversation(initialTitle?: string): Conversation {
-    const user = this.userService.currentUser();
+    const user = this.userService.currentUsername();
     if (!user) {
       throw new Error('Aucun utilisateur connecté');
     }
@@ -187,7 +187,7 @@ export class ConversationService {
       if (!parsed.id || !parsed.messages || !Array.isArray(parsed.messages)) {
         return false;
       }
-      const user = this.userService.currentUser();
+      const user = this.userService.currentUsername();
       if (!user) return false;
 
       // On réassigne un id unique et le user actuel

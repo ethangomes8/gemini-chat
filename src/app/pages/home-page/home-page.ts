@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../services/user.service';
@@ -10,83 +10,66 @@ import { UserService } from '../../services/user.service';
   template: `
     <div class="home-container">
       <div class="card home-card">
-        <div class="brand-badge">Gemini Chat</div>
-        <h1 class="home-title">Client Angular pour Gemini</h1>
+        <h1 class="home-title">Gemini Chat</h1>
         <p class="home-subtitle">
-          Application front-end autonome permettant de gérer des conversations et d'interagir avec le modèle Gemini.
+          Application Angular de dialogue avec le modèle Gemini.
         </p>
 
-        @if (userService.isLoggedIn()) {
-          <div class="current-user-box">
-            <p>
-              Connecté en tant que <strong>{{ userService.currentUser() }}</strong>
-            </p>
-            <div class="btn-group">
-              <button type="button" class="btn btn-primary" (click)="goToConversations()">
-                Accéder aux conversations
-              </button>
-              <button type="button" class="btn btn-secondary" (click)="switchUser()">
-                Changer d'utilisateur
-              </button>
-            </div>
+        <form (ngSubmit)="onSubmit()" class="user-form">
+          <div class="form-group">
+            <label for="usernameInput">Nom d'utilisateur :</label>
+            <input
+              id="usernameInput"
+              type="text"
+              [(ngModel)]="username"
+              name="username"
+              placeholder="Ex: Alice"
+              class="form-input"
+              [class.input-error]="errorMessage()"
+              autofocus
+            />
+            @if (errorMessage()) {
+              <span class="error-text">{{ errorMessage() }}</span>
+            } @else {
+              <span class="field-hint">Obligatoire, de 2 à 30 caractères.</span>
+            }
           </div>
-        } @else {
-          <form (ngSubmit)="onSubmit()" class="login-form">
-            <div class="form-group">
-              <label for="usernameInput">Nom d'utilisateur :</label>
-              <input
-                id="usernameInput"
-                type="text"
-                [(ngModel)]="username"
-                name="username"
-                placeholder="Ex: Alice, Bob..."
-                class="form-input"
-                [class.input-error]="errorMessage()"
-                autofocus
-              />
-              @if (errorMessage()) {
-                <span class="error-text">{{ errorMessage() }}</span>
-              } @else {
-                <span class="field-hint">Obligatoire, entre 2 et 30 caractères.</span>
-              }
-            </div>
 
-            <button type="submit" class="btn btn-primary submit-btn">
-              Continuer
+          <div class="actions-group">
+            <button type="submit" class="btn btn-primary">
+              {{ userService.hasUsername() ? 'Accéder aux conversations' : 'Commencer' }}
             </button>
-          </form>
-        }
+          </div>
+        </form>
       </div>
     </div>
   `,
   styleUrl: './home-page.css'
 })
-export class HomePage {
+export class HomePage implements OnInit {
   readonly userService = inject(UserService);
   private readonly router = inject(Router);
 
   username = '';
   readonly errorMessage = signal<string | null>(null);
 
+  ngOnInit(): void {
+    // Si un nom est déjà présent dans le navigateur, on le pré-remplit
+    const current = this.userService.currentUsername();
+    if (current) {
+      this.username = current;
+    }
+  }
+
   onSubmit(): void {
-    const validation = this.userService.validateUsername(this.username);
+    const validation = this.userService.validate(this.username);
     if (!validation.valid) {
       this.errorMessage.set(validation.error || 'Nom invalide.');
       return;
     }
 
     this.errorMessage.set(null);
-    this.userService.login(this.username);
+    this.userService.setUsername(this.username);
     this.router.navigate(['/conversations']);
-  }
-
-  goToConversations(): void {
-    this.router.navigate(['/conversations']);
-  }
-
-  switchUser(): void {
-    this.userService.logout();
-    this.username = '';
-    this.errorMessage.set(null);
   }
 }
