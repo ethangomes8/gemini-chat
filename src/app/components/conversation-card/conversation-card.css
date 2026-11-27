@@ -1,0 +1,98 @@
+.conversation-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 0.6rem;
+}
+
+.conversation-card:hover {
+  background-color: var(--card-hover-bg);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.conversation-card.active {
+  border-color: var(--primary-color);
+  background-color: var(--card-active-bg);
+  box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.card-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 0.75rem;
+}
+
+.conv-title {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conv-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.3rem;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.conversation-card:hover .card-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.action-btn:hover {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+.delete-btn:hover {
+  color: #e53e3e;
+}
+
+.edit-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.edit-title-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--primary-color);
+  color: var(--text-color);
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.check-btn {
+  color: #38a169;
+  font-weight: bold;
+}
